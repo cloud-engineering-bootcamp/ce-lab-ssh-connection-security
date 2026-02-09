@@ -1,0 +1,18 @@
+ssh bootcamp-web
+```
+**Expected:** ✅ Connection successful
+
+
+open http://YOUR_PUBLIC_IP
+```
+
+**Expected:** ✅ Returns It Works
+
+ping YOUR_PUBLIC_IP
+```
+**Expected:** ❌ Request timeout (this is good - ICMP is blocked!)
+
+nc -zv YOUR_PUBLIC_IP 3306
+```
+
+**Expected:** ❌ Connection refused or timeout (port 3306 not allowed)
