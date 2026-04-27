@@ -1,0 +1,8 @@
+Host bootcamp-web
+    HostName 52.28.68.211
+    User ec2-user
+    IdentityFile ~/.ssh/bootcamp-week2-key.pem
+    ServerAliveInterval 60
+    ServerAliveCountMax 3
+    TCPKeepAlive yes
+    Compression yes

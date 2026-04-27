@@ -1,0 +1,32 @@
+Last login: Mon Apr 27 09:46:43 2026 from 91.11.66.74
+[ec2-user@ip-172-31-38-83 ~]$ sudo cp /etc/ssh/sshd_config /etc/ssh/sshd_config.backup
+[ec2-user@ip-172-31-38-83 ~]$ sudo cat /etc/ssh/sshd_config | grep -v "^#" | grep -v "^$"
+Include /etc/ssh/sshd_config.d/*.conf
+AuthorizedKeysFile	.ssh/authorized_keys
+PasswordAuthentication no
+PermitEmptyPasswords no
+Subsystem	sftp	/usr/libexec/openssh/sftp-server
+AuthorizedKeysCommand /opt/aws/bin/eic_run_authorized_keys %u %f
+AuthorizedKeysCommandUser ec2-instance-connect
+[ec2-user@ip-172-31-38-83 ~]$ grep "^PasswordAuthentication" /etc/ssh/sshd_config
+grep: /etc/ssh/sshd_config: Permission denied
+[ec2-user@ip-172-31-38-83 ~]$ grep "^PasswordAuthentication" /etc/ssh/sshd_config.backup
+grep: /etc/ssh/sshd_config.backup: Permission denied
+[ec2-user@ip-172-31-38-83 ~]$ sudo grep "^PasswordAuthentication" /etc/ssh/sshd_config
+PasswordAuthentication no
+[ec2-user@ip-172-31-38-83 ~]$ sudo grep "^PermitRootLogin" /etc/ssh/sshd_config
+[ec2-user@ip-172-31-38-83 ~]$ sudo grep "^PubkeyAuthentication" /etc/ssh/sshd_config
+[ec2-user@ip-172-31-38-83 ~]$ nano sshd_config
+[ec2-user@ip-172-31-38-83 ~]$ sudo nano /etc/ssh/sshd_config
+
+
+
+
+
+PasswordAuthentication no
+#LoginGraceTime 2m
+#PermitRootLogin prohibit-password
+#StrictModes yes
+#MaxAuthTries 6
+#MaxSessions 10
+#PubkeyAuthentication yes
